@@ -11,9 +11,64 @@ Description: "Informations décrivant notamment la profession exercée, l'identi
 * nomExercice 0..1 string "Nom sous lequel exerce le professionnel." "Nom sous lequel exerce le professionnel."
 * prenomExercice 0..1 string "Prénom sous lequel exerce le professionnel." "Prénom sous lequel exerce le professionnel."
 * profession 0..1 Coding "Profession exercée ou future profession de l'étudiant." "Profession exercée ou future profession de l'étudiant."
-* profession from profession-vs (preferred)
+
+* profession ^binding.strength = #preferred
+* profession ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* profession ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* profession ^binding.extension[0].extension[0].url = "purpose"
+* profession ^binding.extension[0].extension[0].valueCode = #preferred
+* profession ^binding.extension[0].extension[1].url = "valueSet"
+* profession ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_G15-ProfessionSante/FHIR/TRE-G15-ProfessionSante?vs"
+* profession ^binding.extension[0].extension[2].url = "documentation"   
+* profession ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-G15-ProfessionSante"
+// Additional binding 2
+* profession ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* profession ^binding.extension[1].extension[0].url = "purpose"
+* profession ^binding.extension[1].extension[0].valueCode = #preferred
+* profession ^binding.extension[1].extension[1].url = "valueSet"
+* profession ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R95-UsagerTitre/FHIR/TRE-R95-UsagerTitre?vs"
+* profession ^binding.extension[1].extension[2].url = "documentation"
+* profession ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R95-UsagerTitre"
+// Additional binding 3
+* profession ^binding.extension[2].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* profession ^binding.extension[2].extension[0].url = "purpose"
+* profession ^binding.extension[2].extension[0].valueCode = #preferred
+* profession ^binding.extension[2].extension[1].url = "valueSet"
+* profession ^binding.extension[2].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R94-ProfessionSocial/FHIR/TRE-R94-ProfessionSocial?vs"
+* profession ^binding.extension[2].extension[2].url = "documentation"
+* profession ^binding.extension[2].extension[2].valueMarkdown = "CodeSystem TRE-R94-ProfessionSocial"
+// Additional binding 4
+* profession ^binding.extension[3].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* profession ^binding.extension[3].extension[0].url = "purpose"
+* profession ^binding.extension[3].extension[0].valueCode = #preferred
+* profession ^binding.extension[3].extension[1].url = "valueSet"
+* profession ^binding.extension[3].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R291-AutreProfession/FHIR/TRE-R291-AutreProfession?vs"
+* profession ^binding.extension[3].extension[2].url = "documentation"
+* profession ^binding.extension[3].extension[2].valueMarkdown = "CodeSystem TRE-R291-AutreProfession"
+
 * typeProfession 0..1 Coding "Indique le type de profession de la personne.Exemples :** Professionnel de santé** Usager de titre** Professionnel secteur social** etc." "Indique le type de profession de la personne.Exemples :** Professionnel de santé** Usager de titre** Professionnel secteur social** etc."
-* typeProfession from typeProfession-vs (preferred)
+* typeProfession ^binding.strength = #preferred
+* typeProfession ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* typeProfession ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* typeProfession ^binding.extension[0].extension[0].url = "purpose"
+* typeProfession ^binding.extension[0].extension[0].valueCode = #preferred
+* typeProfession ^binding.extension[0].extension[1].url = "valueSet"
+* typeProfession ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R288-TypeProfession/FHIR/TRE-R288-TypeProfession?vs"
+* typeProfession ^binding.extension[0].extension[2].url = "documentation"
+* typeProfession ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R288-TypeProfession"
+// Additional binding 2
+* typeProfession ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* typeProfession ^binding.extension[1].extension[0].url = "purpose"
+* typeProfession ^binding.extension[1].extension[0].valueCode = #preferred
+* typeProfession ^binding.extension[1].extension[1].url = "valueSet"
+* typeProfession ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R37-TypeProfessionFonction/FHIR/TRE-R37-TypeProfessionFonction?vs"
+* typeProfession ^binding.extension[1].extension[2].url = "documentation"
+* typeProfession ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R37-TypeProfessionFonction"
+
 * categorieProfessionnelle 0..1 Coding "Indique si le professionnel exerce sa profession en tant que :** M: Agent public** C: Civil** F: Fonctionnaire ** E: EtudiantL'autorité d'enregistrement du professionnel dépend de la catégorie de sa profession." "Indique si le professionnel exerce sa profession en tant que :** M: Agent public** C: Civil** F: Fonctionnaire ** E: EtudiantL'autorité d'enregistrement du professionnel dépend de la catégorie de sa profession."
 * categorieProfessionnelle from https://mos.esante.gouv.fr/NOS/TRE_R09-CategorieProfessionnelle/FHIR/TRE-R09-CategorieProfessionnelle?vs (preferred)
 * dateEffetExercice 0..1 date "Date à partir de laquelle le professionnel exerce cette profession." "Date à partir de laquelle le professionnel exerce cette profession."

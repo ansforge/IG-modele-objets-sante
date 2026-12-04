@@ -7,7 +7,26 @@ Description: "L'Offre opérationnelle correspond aux prestations que peut réali
 * . ^short = "L'Offre opérationnelle correspond aux prestations que peut réaliser une structure et qui permettent de répondre au besoin de santé d'une personne."
 * . ^definition = "L'Offre opérationnelle correspond aux prestations que peut réaliser une structure et qui permettent de répondre au besoin de santé d'une personne."
 * familleActiviteOperationnelle 0..1 Coding "Une famille d’activités opérationnelles est un regroupement cohérent d’activités délivrées dans le cadre d'une prestation, répondant à un besoin de la personne. Dans le secteur médico-social, la Famille d’activité correspond au niveau 4 des prestations de la nomenclature SERAFIN." "Une famille d’activités opérationnelles est un regroupement cohérent d’activités délivrées dans le cadre d'une prestation, répondant à un besoin de la personne. Dans le secteur médico-social, la Famille d’activité correspond au niveau 4 des prestations de la nomenclature SERAFIN."
-* familleActiviteOperationnelle from familleActiviteOperationnelle-vs (preferred)
+* familleActiviteOperationnelle ^binding.strength = #preferred
+* familleActiviteOperationnelle ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* familleActiviteOperationnelle ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* familleActiviteOperationnelle ^binding.extension[0].extension[0].url = "purpose"
+* familleActiviteOperationnelle ^binding.extension[0].extension[0].valueCode = #preferred
+* familleActiviteOperationnelle ^binding.extension[0].extension[1].url = "valueSet"
+* familleActiviteOperationnelle ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R266-FamilleActiviteOperationnelleHorsSerafin/FHIR/TRE-R266-FamilleActiviteOperationnelleHorsSerafin?vs"
+* familleActiviteOperationnelle ^binding.extension[0].extension[2].url = "documentation"
+* familleActiviteOperationnelle ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R266-FamilleActiviteOperationnelleHorsSerafin"
+// Additional binding 2
+* familleActiviteOperationnelle ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* familleActiviteOperationnelle ^binding.extension[1].extension[0].url = "purpose"
+* familleActiviteOperationnelle ^binding.extension[1].extension[0].valueCode = #preferred
+* familleActiviteOperationnelle ^binding.extension[1].extension[1].url = "valueSet"
+* familleActiviteOperationnelle ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R265-PrestationPilotageSerafin/FHIR/TRE-R265-PrestationPilotageSerafin?vs"
+* familleActiviteOperationnelle ^binding.extension[1].extension[2].url = "documentation"
+* familleActiviteOperationnelle ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R265-PrestationPilotageSerafin"
+
 * identifiantOffre 0..1 Identifier "Identifiant de l'offre, unique et persistant au niveau national, généré par une instance régionale du ROR ou par le ROR national.Format : Concaténation du code INSEE région et d’un identifiant généré, par le ROR régional ou le ROR national, séparé par le caractère \"slash\" (ex: 94/666)." "Identifiant de l'offre, unique et persistant au niveau national, généré par une instance régionale du ROR ou par le ROR national.Format : Concaténation du code INSEE région et d’un identifiant généré, par le ROR régional ou le ROR national, séparé par le caractère \"slash\" (ex: 94/666)."
 * nomOffre 0..1 string "Dénomination sous laquelle l'offre est identifiée par le porteur d'offre et résultant de l'application de règles de bonnes pratiques pour être affichable auprès des professionnels comme du grand public." "Dénomination sous laquelle l'offre est identifiée par le porteur d'offre et résultant de l'application de règles de bonnes pratiques pour être affichable auprès des professionnels comme du grand public."
 * typeOffre 0..1 Coding "Le type d'offre permet de distinguer les offres et de les classer en fonction de leur nature particulière, liée à un agrément, un personnel spécialement formé ou un environnement particulièrement adapté à l'état de santé des patients." "Le type d'offre permet de distinguer les offres et de les classer en fonction de leur nature particulière, liée à un agrément, un personnel spécialement formé ou un environnement particulièrement adapté à l'état de santé des patients."
@@ -35,7 +54,27 @@ Description: "L'Offre opérationnelle correspond aux prestations que peut réali
 * zoneIntervention 0..* DivisionTerritoriale "Correspond au périmètre géographique dans lequel habitent les personnes pouvant être prises en charge pour l'offre décrite. Cela inclus notamment les divisions territoriales dans lesquelles les professionnels se déplacent." "Correspond au périmètre géographique dans lequel habitent les personnes pouvant être prises en charge pour l'offre décrite. Cela inclus notamment les divisions territoriales dans lesquelles les professionnels se déplacent."
 * secteurPsychiatrique 0..* string "Le secteur de psychiatrie (ou sectorisation) correspond à une aire géographique à laquelle sont rattachées des structures de relais et de soins qui prennent en charge des patients résidants sur ce secteur. Cet attribut est le libellé du secteur de psychiatrie.Des travaux sont actuellement en cours pour structurer cette donnée comme un Lieu." "Le secteur de psychiatrie (ou sectorisation) correspond à une aire géographique à laquelle sont rattachées des structures de relais et de soins qui prennent en charge des patients résidants sur ce secteur. Cet attribut est le libellé du secteur de psychiatrie.Des travaux sont actuellement en cours pour structurer cette donnée comme un Lieu."
 * professionRessource 0..* Coding "La profession ressource traduit la mobilisation de métiers qui constituent un facteur différenciant dans la réalisation de l'offre." "La profession ressource traduit la mobilisation de métiers qui constituent un facteur différenciant dans la réalisation de l'offre."
-* professionRessource from professionRessource-vs (preferred)
+
+* professionRessource ^binding.strength = #preferred
+* professionRessource ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* professionRessource ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* professionRessource ^binding.extension[0].extension[0].url = "purpose"
+* professionRessource ^binding.extension[0].extension[0].valueCode = #preferred
+* professionRessource ^binding.extension[0].extension[1].url = "valueSet"
+* professionRessource ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R356-ProfessionRessource/FHIR/TRE-R356-ProfessionRessource?vs"
+* professionRessource ^binding.extension[0].extension[2].url = "documentation"
+* professionRessource ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R356-ProfessionRessource"
+// Additional binding 2
+* professionRessource ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* professionRessource ^binding.extension[1].extension[0].url = "purpose"
+* professionRessource ^binding.extension[1].extension[0].valueCode = #preferred
+* professionRessource ^binding.extension[1].extension[1].url = "valueSet"
+* professionRessource ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R94-ProfessionSocial/FHIR/TRE-R94-ProfessionSocial?vs"
+* professionRessource ^binding.extension[1].extension[2].url = "documentation"
+* professionRessource ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R94-ProfessionSocial"
+
 * competenceSpecifique 0..* Coding "La compétence spécifique correspond à une capacité ou connaissance reconnue qui permet ou facilite l’accueil d’une personne. La compétence spécifique n’est ni une spécialité ordinale, ni une profession." "La compétence spécifique correspond à une capacité ou connaissance reconnue qui permet ou facilite l’accueil d’une personne. La compétence spécifique n’est ni une spécialité ordinale, ni une profession."
 * competenceSpecifique from https://mos.esante.gouv.fr/NOS/TRE_R243-CompetenceSpecifique/FHIR/TRE-R243-CompetenceSpecifique?vs (preferred)
 * niveauExpertise 0..* Coding "Le niveau d'expertise atteste du niveau de ressources humaines et matérielles engagées dans la réalisation de l'offre et défini dans un cahier des charges officiel." "Le niveau d'expertise atteste du niveau de ressources humaines et matérielles engagées dans la réalisation de l'offre et défini dans un cahier des charges officiel."

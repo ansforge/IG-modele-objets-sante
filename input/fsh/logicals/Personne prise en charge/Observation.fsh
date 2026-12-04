@@ -7,13 +7,17 @@ Description: "Une mesure ou une déclaration constitue une observation effectué
 * . ^short = "Une mesure ou une déclaration constitue une observation effectuée sur une personne."
 * . ^definition = "Une mesure ou une déclaration constitue une observation effectuée sur une personne."
 * identifiant 0..1 Identifier "Identifiant de l’observation." "Identifiant de l’observation."
-* statut 0..1 CodeableConcept "Statut de l'observation. Par exemple observation finale ou amendée.http://hl7.org/fhir/observation-status" "Statut de l'observation. Par exemple observation finale ou amendée.http://hl7.org/fhir/observation-status"
-* categorie 0..1 CodeableConcept "Catégorie de l'observation. Par exemple, une constante ou un résultat de laboratoire.http://www.hl7.org/fhir/valueset-observation-category.html" "Catégorie de l'observation. Par exemple, une constante ou un résultat de laboratoire.http://www.hl7.org/fhir/valueset-observation-category.html"
+* statut 0..1 CodeableConcept "Statut de l'observation. Par exemple observation finale ou amendée" "Statut de l'observation. Par exemple observation finale ou amendée."
+* statut from http://hl7.org/fhir/ValueSet/observation-status (preferred)
+* categorie 0..1 CodeableConcept "Catégorie de l'observation. Par exemple, une constante ou un résultat de laboratoire." "Catégorie de l'observation. Par exemple, une constante ou un résultat de laboratoire."
+* categorie from http://www.hl7.org/fhir/valueset-observation-category (preferred)
 * datePertinence 0..1 dateTime "Date et heure à laquelle l'observation est pertinente : date de collecte, date de prélèvement, etc." "Date et heure à laquelle l'observation est pertinente : date de collecte, date de prélèvement, etc."
 * dateDisponibilite 0..1 dateTime "Date à laquelle de l'observation est disponible pour consultation." "Date à laquelle de l'observation est disponible pour consultation."
 * commentaire 0..1 string "Commentaire relatif à l'observation." "Commentaire relatif à l'observation."
 * partieAnatomie 0..1 CodeableConcept "Partie de l’anatomie sur laquelle l’observation a été effectuée." "Partie de l’anatomie sur laquelle l’observation a été effectuée."
+* partieAnatomie from https://smt.esante.gouv.fr/terminologie-snomed-ct-fr (preferred)
 * methode 0..1 CodeableConcept "Procédé utilisé pour effectuer l'observation." "Procédé utilisé pour effectuer l'observation."
+* methode from https://smt.esante.gouv.fr/terminologie-cladimed (preferred)
 * raison 0..1 string "Raison pour laquelle l'observation a été réalisée.Texte libre (ex. surpoids ou obésité, diabète, maladie du cœur et des vaisseaux, tabac, etc.)" "Raison pour laquelle l'observation a été réalisée.Texte libre (ex. surpoids ou obésité, diabète, maladie du cœur et des vaisseaux, tabac, etc.)"
 * positionCorps 0..1 CodeableConcept "Position du corps au moment de l'observation, par exemple debout, assis. A n'utiliser que lorsque la position du corps n'est pas pré-coordonnée dans le code d'observation." "Position du corps au moment de l'observation, par exemple debout, assis. A n'utiliser que lorsque la position du corps n'est pas pré-coordonnée dans le code d'observation."
 * momentMesure 0..1 CodeableConcept "Moment de la mesure." "Moment de la mesure."

@@ -7,9 +7,57 @@ Description: "Caractéristiques de l'exercice d’un professionnel pendant une p
 * . ^short = "Caractéristiques de l'exercice d’un professionnel pendant une période déterminée et dans une structure déterminée (à l'exception des remplaçants).Synonymes : Activité (RPPS)."
 * . ^definition = "Caractéristiques de l'exercice d’un professionnel pendant une période déterminée et dans une structure déterminée (à l'exception des remplaçants).Synonymes : Activité (RPPS)."
 * role 0..1 Coding "Rôle du professionnel au sein de la structure d’exercice. Par exemple, ** Titulaire de cabinet;** Titulaire d’officine;** Médecin scolaire;** etc.Synonyme : fonction" "Rôle du professionnel au sein de la structure d’exercice. Par exemple, ** Titulaire de cabinet;** Titulaire d’officine;** Médecin scolaire;** etc.Synonyme : fonction"
-* role from role-vs (preferred)
+
+* role ^binding.strength = #preferred
+* role ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* role ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* role ^binding.extension[0].extension[0].url = "purpose"
+* role ^binding.extension[0].extension[0].valueCode = #preferred
+* role ^binding.extension[0].extension[1].url = "valueSet"
+* role ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R21-Fonction/FHIR/TRE-R21-Fonction?vs"
+* role ^binding.extension[0].extension[2].url = "documentation"
+* role ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R21-Fonction"
+// Additional binding 2
+* role ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* role ^binding.extension[1].extension[0].url = "purpose"
+* role ^binding.extension[1].extension[0].valueCode = #preferred
+* role ^binding.extension[1].extension[1].url = "valueSet"
+* role ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R96-AutreFonctionSanitaire/FHIR/TRE-R96-AutreFonctionSanitaire?vs"
+* role ^binding.extension[1].extension[2].url = "documentation"
+* role ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R96-AutreFonctionSanitaire"
+// Additional binding 3
+* role ^binding.extension[2].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* role ^binding.extension[2].extension[0].url = "purpose"
+* role ^binding.extension[2].extension[0].valueCode = #preferred
+* role ^binding.extension[2].extension[1].url = "valueSet"
+* role ^binding.extension[2].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R85-RolePriseCharge/FHIR/TRE-R85-RolePriseCharge?vs"
+* role ^binding.extension[2].extension[2].url = "documentation"
+* role ^binding.extension[2].extension[2].valueMarkdown = "CodeSystem TRE-R85-RolePriseCharge"
+
 * typeRole 0..1 Coding "Indique le type de rôle du professionnel au sein de la structure d’exercice.Synonyme : typeFonction" "Indique le type de rôle du professionnel au sein de la structure d’exercice.Synonyme : typeFonction"
-* typeRole from typeRole-vs (preferred)
+
+* typeRole ^binding.strength = #preferred
+* typeRole ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* typeRole ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* typeRole ^binding.extension[0].extension[0].url = "purpose"
+* typeRole ^binding.extension[0].extension[0].valueCode = #preferred
+* typeRole ^binding.extension[0].extension[1].url = "valueSet"
+* typeRole ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R289-TypeFonction/FHIR/TRE-R289-TypeFonction?vs"
+* typeRole ^binding.extension[0].extension[2].url = "documentation"
+* typeRole ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R289-TypeFonction"
+// Additional binding 2
+* typeRole ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* typeRole ^binding.extension[1].extension[0].url = "purpose"
+* typeRole ^binding.extension[1].extension[0].valueCode = #preferred
+* typeRole ^binding.extension[1].extension[1].url = "valueSet"
+* typeRole ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R37-TypeProfessionFonction/FHIR/TRE-R37-TypeProfessionFonction?vs"
+* typeRole ^binding.extension[1].extension[2].url = "documentation"
+* typeRole ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R37-TypeProfessionFonction"
+
 * modeExercice 0..1 Coding "Le mode d'exercice décrit selon quelle modalité une activité est exercée au regard de l'organisation de la rétribution du professionnel.Exemples : ** Libéral;** Salarié;** Bénévole.Les valeurs de ce code sont répertoriées dans la nomenclature CodeSystem-TRE-R23-ModeExercice." "Le mode d'exercice décrit selon quelle modalité une activité est exercée au regard de l'organisation de la rétribution du professionnel.Exemples : ** Libéral;** Salarié;** Bénévole.Les valeurs de ce code sont répertoriées dans la nomenclature CodeSystem-TRE-R23-ModeExercice."
 * modeExercice from https://mos.esante.gouv.fr/NOS/TRE_R23-ModeExercice/FHIR/TRE-R23-ModeExercice?vs (preferred)
 * numeroAM 0..1 Identifier "Identifiant d’activité, propre à l’Assurance Maladie. Cet identifiant est attribué lors de l’enregistrement de l’activité par l’Assurance Maladie. Un professionnel a autant de numéros AM que d’activités enregistrées à l’Assurance Maladie. Cet identifiant d’activité est utilisé pour la facturation à l’Assurance Maladie. Sa diffusion est restreinte aux entités choisies par l’Assurance Maladie.Format : 9 caractères numériques généralement identiques au n°ADELI ou pseudo ADELI du professionnel pour sa première activité." "Identifiant d’activité, propre à l’Assurance Maladie. Cet identifiant est attribué lors de l’enregistrement de l’activité par l’Assurance Maladie. Un professionnel a autant de numéros AM que d’activités enregistrées à l’Assurance Maladie. Cet identifiant d’activité est utilisé pour la facturation à l’Assurance Maladie. Sa diffusion est restreinte aux entités choisies par l’Assurance Maladie.Format : 9 caractères numériques généralement identiques au n°ADELI ou pseudo ADELI du professionnel pour sa première activité."

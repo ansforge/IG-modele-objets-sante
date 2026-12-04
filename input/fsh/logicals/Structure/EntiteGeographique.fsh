@@ -22,9 +22,46 @@ Description: "L'Entité Géographique (EG) correspond à la notion d'établissem
 * typeEtablissement 0..1 string "Le type d’établissement détermine si c'est un établissement principal ou secondaire." "Le type d’établissement détermine si c'est un établissement principal ou secondaire."
 * etablissementPrincipal 0..1 Identifier "Dans le cas d’un établissement secondaire : Numéro FINESS de l’établissement principal dont dépend l’établissement." "Dans le cas d’un établissement secondaire : Numéro FINESS de l’établissement principal dont dépend l’établissement."
 * secteurActivite 0..1 Coding "Un secteur d'activité regroupe les établissements partageant la même activité de santé. Exemples (établissement public de santé, maison de santé, etc.)" "Un secteur d'activité regroupe les établissements partageant la même activité de santé. Exemples (établissement public de santé, maison de santé, etc.)"
-* secteurActivite from secteurActivite-vs (preferred)
+
+* secteurActivite ^binding.strength = #preferred
+* secteurActivite ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* secteurActivite ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* secteurActivite ^binding.extension[0].extension[0].url = "purpose"
+* secteurActivite ^binding.extension[0].extension[0].valueCode = #preferred
+* secteurActivite ^binding.extension[0].extension[1].url = "valueSet"
+* secteurActivite ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R02-SecteurActivite/FHIR/TRE-R02-SecteurActivite?vs"
+* secteurActivite ^binding.extension[0].extension[2].url = "documentation"
+* secteurActivite ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R02-SecteurActivite"
+// Additional binding 2
+* secteurActivite ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* secteurActivite ^binding.extension[1].extension[0].url = "purpose"
+* secteurActivite ^binding.extension[1].extension[0].valueCode = #preferred
+* secteurActivite ^binding.extension[1].extension[1].url = "valueSet"
+* secteurActivite ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_G19-SecteurActiviteADELI/FHIR/TRE-G19-SecteurActiviteADELI?vs"
+* secteurActivite ^binding.extension[1].extension[2].url = "documentation"
+* secteurActivite ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-G19-SecteurActiviteADELI"
 * categorieEtablissement 0..1 Coding "La catégorie d'établissement est le cadre réglementaire dans lequel s'exerce l'activité de l'entité géographique. Les catégories d'établissement sont elles-mêmes classifiées en grands agrégats qui sont :** Etablissements relevant de la loi hospitalière,** Autres établissements de soins et de prévention,** Autres établissements à caractère sanitaire,** Etablissements et services sociaux d'accueil, hébergement, assistance, réadaptation,** Etablissements et services sociaux d'aide à la famille,** Etablissements de formation des personnels sanitaires et sociauxCette catégorie recouvre également des établissements qui ne sont pas encore enregistrés dans FINESS, tels que les dispositifs d’appui à la coordination." "La catégorie d'établissement est le cadre réglementaire dans lequel s'exerce l'activité de l'entité géographique. Les catégories d'établissement sont elles-mêmes classifiées en grands agrégats qui sont :** Etablissements relevant de la loi hospitalière,** Autres établissements de soins et de prévention,** Autres établissements à caractère sanitaire,** Etablissements et services sociaux d'accueil, hébergement, assistance, réadaptation,** Etablissements et services sociaux d'aide à la famille,** Etablissements de formation des personnels sanitaires et sociauxCette catégorie recouvre également des établissements qui ne sont pas encore enregistrés dans FINESS, tels que les dispositifs d’appui à la coordination."
-* categorieEtablissement from categorieEtablissement-vs (preferred)
+* categorieEtablissement ^binding.strength = #preferred
+* categorieEtablissement ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* categorieEtablissement ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* categorieEtablissement ^binding.extension[0].extension[0].url = "purpose"
+* categorieEtablissement ^binding.extension[0].extension[0].valueCode = #preferred
+* categorieEtablissement ^binding.extension[0].extension[1].url = "valueSet"
+* categorieEtablissement ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R66-CategorieEtablissement/FHIR/TRE-R66-CategorieEtablissement?vs"
+* categorieEtablissement ^binding.extension[0].extension[2].url = "documentation"
+* categorieEtablissement ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R66-CategorieEtablissement"
+// Additional binding 2
+* categorieEtablissement ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* categorieEtablissement ^binding.extension[1].extension[0].url = "purpose"
+* categorieEtablissement ^binding.extension[1].extension[0].valueCode = #preferred
+* categorieEtablissement ^binding.extension[1].extension[1].url = "valueSet"
+* categorieEtablissement ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R316-AutreCategorieEtablissement/FHIR/TRE-R316-AutreCategorieEtablissement?vs"
+* categorieEtablissement ^binding.extension[1].extension[2].url = "documentation"
+* categorieEtablissement ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R316-AutreCategorieEtablissement"
 * agregatCategorieEtablissementNiv1 0..1 Coding "Agrégat de catégories d'établissements de niveau 1. L'agrégat de niveau 1 représente des regroupements d'agrégat de niveau 2. Par exemple, le code 1000 \"Etablissement relevant de la loi hospitalière\" regroupe les codes d'agrégat de niveau 2 1100 et 1200." "Agrégat de catégories d'établissements de niveau 1. L'agrégat de niveau 1 représente des regroupements d'agrégat de niveau 2. Par exemple, le code 1000 \"Etablissement relevant de la loi hospitalière\" regroupe les codes d'agrégat de niveau 2 1100 et 1200."
 * agregatCategorieEtablissementNiv1 from https://mos.esante.gouv.fr/NOS/TRE_R63-AgregatCategorieEtablissementNiv1/FHIR/TRE-R63-AgregatCategorieEtablissementNiv1?vs (preferred)
 * agregatCategorieEtablissementNiv2 0..1 Coding "Agrégat de catégories d'établissements de niveau 2. L'agrégat de niveau 2 représente des regroupements d'agrégats de niveau 3. Par exemple, le code 1100 \"Etablissement hospitaliers\" regroupe les codes d'agrégat de niveau 3 1101, 1102, etc." "Agrégat de catégories d'établissements de niveau 2. L'agrégat de niveau 2 représente des regroupements d'agrégats de niveau 3. Par exemple, le code 1100 \"Etablissement hospitaliers\" regroupe les codes d'agrégat de niveau 3 1101, 1102, etc."

@@ -20,7 +20,27 @@ Description: "Personne ou service qui agit comme point de contact auprès d'une 
 * role 0..1 Coding "Rôle de la personne point de contact auprès d'une autre personne. Exemple dans le cas d'un patient, ce rôle indique si le point de contact est la personne à prévenir en cas d'urgence, la personne de confiance, etc." "Rôle de la personne point de contact auprès d'une autre personne. Exemple dans le cas d'un patient, ce rôle indique si le point de contact est la personne à prévenir en cas d'urgence, la personne de confiance, etc."
 * role from https://mos.esante.gouv.fr/NOS/TRE_R260-HL7RoleClass/FHIR/TRE-R260-HL7RoleClass?vs (preferred)
 * relation 0..1 Coding "Lien de la personne point de contact auprès d'une autre personne. Exemple dans le cas d'un patient, ce lien indique si le point de contact est son enfant, son frère, etc." "Lien de la personne point de contact auprès d'une autre personne. Exemple dans le cas d'un patient, ce lien indique si le point de contact est son enfant, son frère, etc."
-* relation from relation-vs (preferred)
+* relation ^binding.strength = #preferred
+* relation ^binding.description = "Voir les jeux de valeurs associés à cet élément."
+
+// Additional binding 1
+* relation ^binding.extension[0].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* relation ^binding.extension[0].extension[0].url = "purpose"
+* relation ^binding.extension[0].extension[0].valueCode = #preferred
+* relation ^binding.extension[0].extension[1].url = "valueSet"
+* relation ^binding.extension[0].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R216-HL7RoleCode/FHIR/TRE-R216-HL7RoleCode?vs"
+* relation ^binding.extension[0].extension[2].url = "documentation"
+* relation ^binding.extension[0].extension[2].valueMarkdown = "CodeSystem TRE-R216-HL7RoleCode"
+
+// Additional binding 2
+* relation ^binding.extension[1].url = "http://hl7.org/fhir/tools/StructureDefinition/additional-binding"
+* relation ^binding.extension[1].extension[0].url = "purpose"
+* relation ^binding.extension[1].extension[0].valueCode = #preferred
+* relation ^binding.extension[1].extension[1].url = "valueSet"
+* relation ^binding.extension[1].extension[1].valueCanonical = "https://mos.esante.gouv.fr/NOS/TRE_R217-ProtectionJuridique/FHIR/TRE-R217-ProtectionJuridique?vs"
+* relation ^binding.extension[1].extension[2].url = "documentation"
+* relation ^binding.extension[1].extension[2].valueMarkdown = "CodeSystem TRE-R217-ProtectionJuridique"
+
 * dateDebut 0..1 dateTime "Date/heure à partir de laquelle le contact est effectif." "Date/heure à partir de laquelle le contact est effectif."
 * dateFin 0..1 dateTime "Date/heure à partir de laquelle le contact n'est plus effectif." "Date/heure à partir de laquelle le contact n'est plus effectif."
 * niveauConfidentialite 0..1 Coding "Le niveau de confidentialité permet de définir le niveau de restriction de l'accès aux attributs de la classe Contact." "Le niveau de confidentialité permet de définir le niveau de restriction de l'accès aux attributs de la classe Contact."
